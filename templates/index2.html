@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>App ML 2</title>
+</head>
+<body>
+    <h2>Predicción precio vivienda</h2>
+
+    <form method="POST">
+
+        <label>Tamaño:</label>
+        <input type="range" name="tamano" min="30" max="150" step="1"
+               oninput="this.nextElementSibling.value = this.value">
+        <output>80</output>
+        <br><br>
+
+        <label>Habitaciones:</label>
+        <input type="range" name="habitaciones" min="1" max="5"
+               oninput="this.nextElementSibling.value = this.value">
+        <output>2</output>
+        <br><br>
+
+        <label>Ciudad:</label>
+        <select name="ciudad">
+            <option value="A">Ciudad A</option>
+            <option value="B">Ciudad B</option>
+        </select>
+        <br><br>
+
+        <label>Tipo:</label>
+        <select name="tipo">
+            <option value="casa">Casa</option>
+            <option value="apto">Apartamento</option>
+        </select>
+        <br><br>
+
+        <button type="submit">Predecir</button>
+    </form>
+
+    {% if pred %}
+        <h3>Precio estimado: {{ pred }}</h3>
+        <img src="data:image/png;base64,{{ img }}">
+    {% endif %}
+</body>
+</html>
